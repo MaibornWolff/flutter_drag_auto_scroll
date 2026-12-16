@@ -252,6 +252,84 @@ void main() {
       sc.dispose();
       controller.dispose();
     });
+
+    group('edge zone color', () {
+      Future<Color> pumpAndReadOverlayColor(
+        WidgetTester tester, {
+        required Widget Function(Widget scroller) wrap,
+        Color? edgeZoneColor,
+      }) async {
+        final sc = ScrollController();
+        final controller = DragAutoScrollController();
+        addTearDown(sc.dispose);
+        addTearDown(controller.dispose);
+
+        await tester.pumpWidget(
+          wrap(
+            DragAutoScroller(
+              scrollController: sc,
+              controller: controller,
+              showEdgeZones: true,
+              edgeZoneColor: edgeZoneColor,
+              child: ListView.builder(
+                controller: sc,
+                itemCount: 100,
+                itemBuilder: (_, i) => SizedBox(height: 50, child: Text('$i')),
+              ),
+            ),
+          ),
+        );
+
+        controller.startDrag();
+        final gesture =
+            await tester.createGesture(kind: PointerDeviceKind.mouse);
+        addTearDown(gesture.removePointer);
+        final center = tester.getCenter(find.byType(DragAutoScroller));
+        await gesture.addPointer(location: center);
+        await gesture.moveTo(center);
+        await tester.pump();
+
+        final box = tester.widget<DecoratedBox>(find.byType(DecoratedBox));
+        final gradient =
+            (box.decoration as BoxDecoration).gradient! as LinearGradient;
+        return gradient.colors.first.withValues(alpha: 1);
+      }
+
+      testWidgets('defaults to theme primary inside MaterialApp',
+          (tester) async {
+        final theme = ThemeData(colorSchemeSeed: Colors.teal);
+        final color = await pumpAndReadOverlayColor(
+          tester,
+          wrap: (scroller) => MaterialApp(
+            theme: theme,
+            home: Scaffold(body: scroller),
+          ),
+        );
+        expect(color, theme.colorScheme.primary);
+      });
+
+      testWidgets('uses explicit edgeZoneColor', (tester) async {
+        const explicit = Color(0xFFFF0000);
+        final color = await pumpAndReadOverlayColor(
+          tester,
+          edgeZoneColor: explicit,
+          wrap: (scroller) => MaterialApp(home: Scaffold(body: scroller)),
+        );
+        expect(color, explicit);
+      });
+
+      testWidgets('falls back to defaultEdgeZoneColor without Material',
+          (tester) async {
+        final color = await pumpAndReadOverlayColor(
+          tester,
+          wrap: (scroller) => Directionality(
+            textDirection: TextDirection.ltr,
+            child: scroller,
+          ),
+        );
+        expect(color, DragAutoScroller.defaultEdgeZoneColor);
+      });
+    });
   });
 
   group('AutoScrollDraggable', () {
