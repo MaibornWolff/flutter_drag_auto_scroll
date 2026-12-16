@@ -1,6 +1,11 @@
+// The package's tests run on the Flutter 3.27 floor, where material_ui does not
+// resolve, so they keep the SDK's Material library. The deprecation is accepted
+// here until the floor is raised to 3.47 or later.
+// ignore_for_file: deprecated_member_use
+
 import 'dart:ui';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_drag_auto_scroll/flutter_drag_auto_scroll.dart';
 import 'package:flutter_test/flutter_test.dart';
 
