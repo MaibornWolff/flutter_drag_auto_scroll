@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demos/playlist_demo.dart';
 import 'demos/task_board_demo.dart';

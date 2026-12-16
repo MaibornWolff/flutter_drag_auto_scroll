@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_drag_auto_scroll/flutter_drag_auto_scroll.dart';
 
 /// Cross-tree demo: drag team members from the sidebar onto tasks in the

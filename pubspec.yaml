@@ -1,6 +1,6 @@
 name: flutter_drag_auto_scroll
 description: Auto-scroll any vertically scrollable widget when a Draggable enters its top or bottom edge zones. Supports same-tree and cross-tree usage.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/MaibornWolff/flutter_drag_auto_scroll
 issue_tracker: https://github.com/MaibornWolff/flutter_drag_auto_scroll/issues
 

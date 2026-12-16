@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 
 import 'drag_auto_scroll_controller.dart';
@@ -81,12 +81,23 @@ class DragAutoScroller extends StatefulWidget {
   final double maxScrollSpeed;
 
   /// When true, renders gradient overlays on the edge zones while a drag
-  /// is active. Uses [edgeZoneColor] or `Theme.of(context).colorScheme.primary`.
+  /// is active. See [edgeZoneColor] for how the color is chosen.
   final bool showEdgeZones;
 
-  /// Color for the edge zone overlays. Defaults to the theme's primary color.
-  /// Only used when [showEdgeZones] is true.
+  /// Color for the edge zone overlays. Only used when [showEdgeZones] is
+  /// true.
+  ///
+  /// When null, uses `DefaultSelectionStyle.of(context).cursorColor`, which
+  /// `MaterialApp` sets to the theme's primary color unless
+  /// `textSelectionTheme.cursorColor` is overridden. Falls back to
+  /// [defaultEdgeZoneColor] when no cursor color is provided. Pass
+  /// `Theme.of(context).colorScheme.primary` to always use the primary color.
   final Color? edgeZoneColor;
+
+  /// The edge zone color used when neither [edgeZoneColor] nor an ambient
+  /// [DefaultSelectionStyle] cursor color is available: the Material 3
+  /// baseline primary color.
+  static const Color defaultEdgeZoneColor = Color(0xFF6750A4);
 
   /// The scrollable child widget.
   final Widget child;
@@ -268,8 +279,9 @@ class _DragAutoScrollerState extends State<DragAutoScroller>
       final showOverlays = _controller.isDragging && _pointerInside;
       final canScrollUp = showOverlays && _canScrollUp;
       final canScrollDown = showOverlays && _canScrollDown;
-      final color =
-          widget.edgeZoneColor ?? Theme.of(context).colorScheme.primary;
+      final color = widget.edgeZoneColor ??
+          DefaultSelectionStyle.of(context).cursorColor ??
+          DragAutoScroller.defaultEdgeZoneColor;
       result = Stack(
         children: [
           child,

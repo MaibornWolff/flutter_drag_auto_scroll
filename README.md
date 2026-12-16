@@ -29,7 +29,7 @@ Works on all platforms. Zero dependencies beyond Flutter.
 
 ```yaml
 dependencies:
-  flutter_drag_auto_scroll: ^0.1.0
+  flutter_drag_auto_scroll: ^0.2.0
 ```
 
 ## Usage
@@ -89,7 +89,7 @@ AutoScrollDraggable<MyData>(
 | `edgeThreshold` | `80.0` | Pixels from edge where scrolling activates |
 | `maxScrollSpeed` | `20.0` | Max pixels per frame at the very edge |
 | `showEdgeZones` | `false` | Show gradient overlays during drag |
-| `edgeZoneColor` | theme primary | Color for edge zone overlays |
+| `edgeZoneColor` | ambient cursor color (theme primary in a `MaterialApp`) | Color for edge zone overlays |
 
 ### Manual integration
 
